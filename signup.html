@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - TrackNest</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Signup Page -->
+    <div class="container signup-container">
+        <div class="signup-wrapper single-column">
+            <div class="signup-box simple-signup">
+                <div class="logo">
+                    <img src="logo.svg" alt="TrackNest logo" class="site-logo">
+                </div>
+                <h1>Create your account</h1>
+                <p class="tagline">Secure access to TrackNest campus lost & found</p>
+
+                <form id="signupForm" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" placeholder="John" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" placeholder="Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupEmail">College Email</label>
+                        <input type="email" id="signupEmail" placeholder="john.doe@college.edu" required>
+                    </div>
+
+                    <div class="form-group">
+                            <!-- Initials field removed as requested -->
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" placeholder="At least 8 characters" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the <a href="#" class="link-primary">Terms & Conditions</a></label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                </form>
+
+                <p class="auth-link">
+                    Already registered? <a href="index.html" class="link-primary">Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

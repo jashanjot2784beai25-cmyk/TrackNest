@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - TrackNest</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="dashboard.html" class="back-btn">← Dashboard</a>
+                <div class="logo-small">
+                    <img src="logont.jpg" alt="TrackNest logo" class="site-logo">
+                </div>
+                <h2>About TrackNest</h2>
+            </div>
+            <div class="nav-right">
+                <div class="user-menu">
+                    <button class="user-avatar" id="userMenuBtn">👤</button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="dashboard.html">Dashboard</a>
+                        <a href="my-items.html">My Items</a>
+                        <a href="matching.html">Item Matching</a>
+                        <a href="profile.html">Profile Settings</a>
+                        <hr>
+                        <a href="index.html" onclick="logout()">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="about-page">
+        <section class="about-hero">
+            <h1>About TrackNest</h1>
+            <p>TrackNest helps campus communities reunite lost and found items faster and more securely.</p>
+        </section>
+        <section class="about-content">
+            <div class="about-card">
+                <h2>Our Mission</h2>
+                <p>We make it easy for students, staff, and visitors to report lost items, share found items, and match them with their owners.</p>
+            </div>
+            <div class="about-card">
+                <h2>How It Works</h2>
+                <ul>
+                    <li>Report lost or found items quickly using the app.</li>
+                    <li>Search and filter through campus items in seconds.</li>
+                    <li>Use verification tools to match found items to owners safely.</li>
+                </ul>
+            </div>
+            <div class="about-card">
+                <h2>Why TrackNest?</h2>
+                <p>TrackNest provides a secure, intuitive platform built for campus life. It centralizes lost and found management while keeping user privacy and ease of use top of mind.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - TrackNest</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo-small">
+                    <img src="logont.jpg" alt="TrackNest logo" class="site-logo">
+                </div>
+                <h2>TrackNest</h2>
+            </div>
+            <div class="nav-right">
+                <div class="user-menu">
+                    <button class="user-avatar" id="userMenuBtn">👤</button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="dashboard.html">Dashboard</a>
+                        <a href="my-items.html">My Items</a>
+                        <a href="matching.html">Item Matching</a>
+                        <a href="profile.html">Profile Settings</a>
+                        <a href="about.html">About</a>
+                        <hr>
+                        <a href="index.html" onclick="logout()">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+        <!-- Sidebar Filters -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="search-bar">
+                    <input type="text" id="searchItems" placeholder="Search items...">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <button class="btn btn-primary btn-full sidebar-action" onclick="window.location.href='report.html'">+ Report Item</button>
+                <div class="filter-section">
+                    <h3>All Items</h3>
+                    <select id="filterStatus" class="filter-select">
+                        <option value="">All Items</option>
+                        <option value="lost">Lost Items</option>
+                        <option value="found">Found Items</option>
+                    </select>
+                </div>
+                <div class="filter-section">
+                    <h3>All Categories</h3>
+                    <select id="filterCategory" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="phone">Phone & Electronics</option>
+                        <option value="bag">Bag & Luggage</option>
+                        <option value="accessory">Accessories</option>
+                        <option value="documents">Documents & Cards</option>
+                        <option value="other">Other Items</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3>Sort By</h3>
+                <select id="sortBy" class="filter-select">
+                    <option value="recent">Most Recent</option>
+                    <option value="oldest">Oldest</option>
+                    <option value="priority">High Priority</option>
+                </select>
+            </div>
+        </aside>
+
+        <!-- Items Grid -->
+        <main class="items-section">
+            <div class="items-header">
+                <h1 class="items-main-heading">Campus Lost & Found Items</h1>
+                <p class="items-count"><span id="itemsCount">0</span> items available</p>
+            </div>
+
+            <div class="items-grid" id="itemsGrid">
+                <!-- Items will be loaded here by JavaScript -->
+                <div class="loading">Loading items...</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Item Detail Modal -->
+    <div class="modal" id="itemModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeItemModal()">&times;</button>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalImage" src="" alt="Item">
+                    <span class="item-status-badge" id="modalStatus">Lost</span>
+                </div>
+                <div class="modal-details">
+                    <h2 id="modalTitle">Item Name</h2>
+                    <div class="modal-meta">
+                        <p><strong>Date:</strong> <span id="modalDate"></span></p>
+                        <p><strong>Category:</strong> <span id="modalCategory"></span></p>
+                        <p><strong>Location:</strong> <span id="modalLocation"></span></p>
+                        <p><strong>Description:</strong> <span id="modalDescription"></span></p>
+                        <p><strong>Reporter Initials:</strong> <span id="modalInitials" class="initials-badge"></span></p>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn btn-danger" onclick="deleteCurrentItem()">Delete</button>
+                        <button class="btn btn-primary" id="contactBtn" onclick="contactReporter()">Contact Reporter</button>
+                        <button class="btn btn-secondary" onclick="closeItemModal()">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

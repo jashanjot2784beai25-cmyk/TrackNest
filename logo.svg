@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title>TrackNest logo</title>
+  <rect width="120" height="120" rx="24" fill="#DDDCC8"/>
+  <circle cx="60" cy="60" r="40" fill="#323232" opacity="0.1"/>
+  <path d="M70 40H50c-3.3 0-6 2.7-6 6v8c0 3.3 2.7 6 6 6h20c3.3 0 6-2.7 6-6v-8c0-3.3-2.7-6-6-6Z" fill="#323232"/>
+  <path d="M54 44h12v14H54z" fill="#DDDCC8"/>
+  <path d="M46 70c4-6 9-10 14-10s10 4 14 10" fill="none" stroke="#323232" stroke-width="6" stroke-linecap="round"/>
+  <path d="M56 56v-6" stroke="#323232" stroke-width="6" stroke-linecap="round"/>
+  <path d="M64 56v-6" stroke="#323232" stroke-width="6" stroke-linecap="round"/>
+  <path d="M36 80c10-10 20-14 24-14s14 4 24 14" fill="none" stroke="#323232" stroke-width="6" stroke-linecap="round"/>
+  <text x="60" y="103" font-family="Segoe UI, sans-serif" font-size="18" fill="#323232" text-anchor="middle" letter-spacing="1">TrackNest</text>
+</svg>

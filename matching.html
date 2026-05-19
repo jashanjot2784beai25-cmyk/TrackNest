@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Matching - TrackNest</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="dashboard.html" class="back-btn">← Dashboard</a>
+                <div class="logo-small">
+                    <img src="logont.jpg" alt="TrackNest logo" class="site-logo">
+                </div>
+                <h2>TrackNest</h2>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="matching-container">
+        <div class="matching-header">
+            <h1>🎯 Item Matching Verification</h1>
+            <p>Verify your lost items by matching their identifying features and your credentials</p>
+        </div>
+
+        <div class="matching-wrapper">
+            <!-- Left Panel: Your Lost Items -->
+            <div class="matching-panel">
+                <div class="panel-header">
+                    <h2>Your Lost Items</h2>
+                    <p id="lostItemCount">You have 0 lost items reported</p>
+                </div>
+
+                <div class="lost-items-list" id="lostItemsList">
+                    <div class="placeholder">
+                        <p>No lost items reported yet</p>
+                        <a href="report.html" class="btn btn-primary">Report a Lost Item</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Panel: Matching -->
+            <div class="matching-panel matching-center">
+                <div class="panel-header">
+                    <h2>🔍 Find Matches</h2>
+                </div>
+
+                <div class="matching-form">
+                    <div id="selectedItemInfo" class="selected-item-info" style="display: none;">
+                        <div class="selected-item">
+                            <img id="selectedItemImage" src="" alt="Item">
+                            <div class="selected-item-details">
+                                <h3 id="selectedItemName"></h3>
+                                <p id="selectedItemDesc"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="noItemSelected" class="no-item-selected">
+                        <p>👈 Select a lost item from the left to find matches</p>
+                    </div>
+
+                    <div id="matchingResults" class="matching-results" style="display: none;">
+                        <h3>Potential Matches Found</h3>
+                        <p class="match-count">We found <span id="potentialMatchCount">0</span> potential matches</p>
+                        <div id="matchesList" class="matches-list"></div>
+                    </div>
+
+                    <div id="credsCheckForm" class="credentials-form" style="display: none;">
+                        <h3>Verify Your Item</h3>
+                        <p>Please confirm the identifying features to help match your item accurately</p>
+
+                        <div class="form-group">
+                            <label for="checkInitials">Your Initials</label>
+                            <input type="text" id="checkInitials" placeholder="JD" maxlength="5" readonly>
+                            <small>Automatically filled from your profile</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="checkSpecialMarks">Special Marks on Item *</label>
+                            <textarea id="checkSpecialMarks" rows="3" placeholder="Enter exact details you remember: scratches, stickers, monogram, broken parts..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="checkColor">Color/Design Details *</label>
+                            <input type="text" id="checkColor" placeholder="e.g., Black with silver accents" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="checkPrice">Approximate Value</label>
+                            <input type="number" id="checkPrice" placeholder="₹5000" min="0">
+                        </div>
+
+                        <button type="button" class="btn btn-primary btn-full" onclick="verifyItemMatch()">Verify & Match</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Verified Matches -->
+            <div class="matching-panel">
+                <div class="panel-header">
+                    <h2>✅ Verified Matches</h2>
+                    <p id="verifiedCount">0 items verified</p>
+                </div>
+
+                <div class="verified-items-list" id="verifiedItemsList">
+                    <div class="placeholder">
+                        <p>No verified matches yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Match Details Modal -->
+        <div class="modal" id="matchModal">
+            <div class="modal-content">
+                <button class="modal-close" onclick="closeMatchModal()">&times;</button>
+                <div class="modal-body">
+                    <div class="match-comparison">
+                        <div class="match-item">
+                            <h3>Your Lost Item</h3>
+                            <img id="yourItemImage" src="" alt="Your item">
+                            <div class="match-details">
+                                <p><strong>Name:</strong> <span id="yourItemName"></span></p>
+                                <p><strong>Description:</strong> <span id="yourItemDesc"></span></p>
+                                <p><strong>Special Marks:</strong> <span id="yourSpecialMarks"></span></p>
+                            </div>
+                        </div>
+
+                        <div class="match-divider">
+                            <p>vs</p>
+                        </div>
+
+                        <div class="match-item">
+                            <h3>Found Item</h3>
+                            <img id="foundItemImage" src="" alt="Found item">
+                            <div class="match-details">
+                                <p><strong>Name:</strong> <span id="foundItemName"></span></p>
+                                <p><strong>Description:</strong> <span id="foundItemDesc"></span></p>
+                                <p><strong>Special Marks:</strong> <span id="foundSpecialMarks"></span></p>
+                                <p><strong>Reported by Initials:</strong> <span id="foundInitials" class="initials-badge"></span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="match-score">
+                        <h3>Match Confidence: <span id="matchScore">85</span>%</h3>
+                        <div class="score-bar">
+                            <div class="score-fill" id="scoreFill"></div>
+                        </div>
+                    </div>
+
+                    <div class="match-actions">
+                        <button class="btn btn-success" onclick="confirmMatch()">✓ This is My Item</button>
+                        <button class="btn btn-warning" onclick="requestMoreInfo()">? Need More Info</button>
+                        <button class="btn btn-secondary" onclick="closeMatchModal()">✕ Not a Match</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confirmation Modal -->
+        <div class="modal" id="confirmModal">
+            <div class="modal-content confirmation-modal">
+                <button class="modal-close" onclick="closeConfirmModal()">&times;</button>
+                <div class="modal-body">
+                    <div class="confirmation-success">
+                        <div class="success-icon">✓</div>
+                        <h2>Match Confirmed!</h2>
+                        <p>Great news! Contact details of the finder will be shared with you shortly.</p>
+                        <div class="next-steps">
+                            <h3>Next Steps:</h3>
+                            <ol>
+                                <li>Contact the finder using the provided contact details</li>
+                                <li>Arrange a convenient time to collect your item</li>
+                                <li>Verify item authenticity before collection</li>
+                                <li>Leave feedback and close the report</li>
+                            </ol>
+                        </div>
+                        <button class="btn btn-primary" onclick="closeConfirmModal()">Done</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="matching.js"></script>
+
+</body>
+</html>

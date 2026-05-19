@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Item - TrackNest</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="dashboard.html" class="back-btn">← Dashboard</a>
+                <div class="logo-small">
+                    <img src="logont.jpg" alt="TrackNest logo" class="site-logo">
+                </div>
+                <h2>TrackNest</h2>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="report-container">
+        <div class="report-wrapper">
+            <div class="report-header">
+                <h1>Report an Item</h1>
+                <p>Help reunite lost items with their owners or report found items</p>
+            </div>
+
+            <form id="reportForm" class="report-form">
+                <!-- Item Type Selection -->
+                <div class="form-section">
+                    <h2>1. Item Status</h2>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="itemType" value="lost" checked>
+                            <div class="radio-box">
+                                <span class="radio-icon">📍</span>
+                                <h3>Report Lost Item</h3>
+                                <p>I lost something and need help finding it</p>
+                            </div>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="itemType" value="found">
+                            <div class="radio-box">
+                                <span class="radio-icon">✅</span>
+                                <h3>Report Found Item</h3>
+                                <p>I found something and want to return it</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Item Details -->
+                <div class="form-section">
+                    <h2>2. Item Details</h2>
+                    <div class="form-group">
+                        <label for="itemName">Item Name *</label>
+                        <input type="text" id="itemName" placeholder="e.g., Black iPhone 13, Blue Backpack" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itemCategory">Category *</label>
+                        <select id="itemCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="phone">Phone & Electronics</option>
+                            <option value="bag">Bag & Luggage</option>
+                            <option value="accessory">Accessories (Watch, Earbuds, etc.)</option>
+                            <option value="documents">Documents & Cards (ID, Keys, etc.)</option>
+                            <option value="clothing">Clothing & Shoes</option>
+                            <option value="other">Other Items</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itemDescription">Description *</label>
+                        <textarea id="itemDescription" rows="5" placeholder="Provide detailed description: color, brand, special marks, condition, etc." required></textarea>
+                        <small id="charCount">0 / 500 characters</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specialMarks">Special Marks or Identifying Features</label>
+                        <textarea id="specialMarks" rows="3" placeholder="Scratches, stickers, monogram, broken parts, etc."></textarea>
+                    </div>
+                </div>
+
+                <!-- Date & Location -->
+                <div class="form-section">
+                    <h2>3. When & Where</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemDate">Date *</label>
+                            <input type="date" id="itemDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemTime">Time (approximate)</label>
+                            <input type="time" id="itemTime">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="itemLocation">Location / Last Seen *</label>
+                        <select id="itemLocation" required>
+                            <option value="">Select location</option>
+                            <option value="library">Library</option>
+                            <option value="cafeteria">Cafeteria</option>
+                            <option value="classroom">Classroom Building</option>
+                            <option value="hostel">Hostel</option>
+                            <option value="playground">Playground / Sports Complex</option>
+                            <option value="parking">Parking Area</option>
+                            <option value="transport">Transport / Bus Stop</option>
+                            <option value="other">Other Location</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additionalLocation">Additional Location Details</label>
+                        <input type="text" id="additionalLocation" placeholder="Specific room, floor, or building details">
+                    </div>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="form-section">
+                    <h2>4. Upload Photo</h2>
+                    <div class="image-upload-area" id="uploadArea">
+                        <div class="upload-icon">📸</div>
+                        <p>Drag & drop your photo here or click to browse</p>
+                        <small>Supported formats: JPG, PNG (Max 5MB)</small>
+                        <input type="file" id="itemImage" accept="image/*" hidden style="display: none;">
+                    </div>
+                    <div id="imagePreview" class="image-preview"></div>
+                </div>
+
+                <!-- Your Credentials -->
+                <div class="form-section">
+                    <h2>5. Your Contact Credentials</h2>
+                    <div class="form-group">
+                        <label for="yourInitials">Your Initials *</label>
+                        <input type="text" id="yourInitials" placeholder="JD" maxlength="5" readonly>
+                        <small>This is automatically retrieved from your profile</small>
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="allowContact" checked>
+                        <label for="allowContact">Allow other users to contact me about this item</label>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>ℹ️ Privacy Note:</strong> Your contact details will only be shared if someone matches your item. Your email and phone will remain hidden until they prove they have your item.
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-large">Post Item Report</button>
+                    <button type="button" class="btn btn-secondary" onclick="window.history.back()">Cancel</button>
+                </div>
+
+                <div class="form-info">
+                    <p><strong>✓ Your report will appear on the dashboard immediately</strong></p>
+                    <p><strong>✓ Other users can search and contact you if they find a match</strong></p>
+                    <p><strong>✓ You can edit or delete your report anytime from "My Items"</strong></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="report.js"></script>
+
+</body>
+</html>
